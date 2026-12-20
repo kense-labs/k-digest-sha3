@@ -1,20 +1,35 @@
 # k-digest-sha3
 
-K 语言的海绵摘要库。**实验性实现** · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0305 · 海绵摘要 · **v0.2.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 SHA3-256，136 字节速率，Keccak-f[1600]，支持分段输入。参考为 hashlib.sha3_256。
 
-## 使用
+## 架构与安装
 
-```k
-import digest_sha3 from "kense-labs/k-digest-sha3@main";
-```
+公开接口与实现位于 [`digest_sha3.k`](digest_sha3.k)。
 
-[实际接口](digest_sha3.k) · [端到端调用示例](tests/e2e.k) · [有限域验证与反例](verification/README.md)
+在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import digest_sha3;`：
 
 ```sh
-k run tests/e2e.k
-k run verification/model.k
+k add kense-labs/k-digest-sha3 --version "^0.2.0"
+k lock
+k audit
 ```
 
-验证域为26 个长度（0 至 5000）输入字节为索引模 251，每项均核对中点分段和首位翻转的错误向量。 [原始设计](DESIGN.md)、[接口提案](API.md)与[验收规划](ACCEPTANCE.md)用于追踪后续工作，未覆盖的能力不计为已实现。
+## 本地验证与版本演进
+
+[实现](digest_sha3.k) · [端到端测试](tests/e2e.k) · [形式化验证与反例](verification/README.md) · [变更日志](CHANGELOG.md)
+
+```sh
+k task ci
+# 或分步执行：
+k install --locked --offline
+k test --locked --offline
+k verify
+k build --locked --offline
+k publish --dry-run
+```
+
+验证域：26 个长度（0 至 5000）输入字节为索引模 251，每项均核对中点分段和首位翻转的错误向量。
+
+[设计](DESIGN.md)、[接口草案](API.md)与[验收规划](ACCEPTANCE.md)保留立项约定；版本演进遵循 [SemVer 2.0.0](https://github.com/kense-labs/kense/blob/main/ecosystem/VERSIONING.md)。
