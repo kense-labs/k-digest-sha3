@@ -7,5 +7,9 @@ fn main() {
     assert(a[..] == empty[..] && b[..] == abc[..]);
     var h = digest_sha3::State { .. }; digest_sha3::update_hash(h, "a"); digest_sha3::update_hash(h, "bc");
     let c = digest_sha3::finish(h); assert(c[..] == abc[..]);
+    var big300 = str(""); for i in 300 { big300.push((i % 251) as u8); }
+    let d1 = digest_sha3::sponge_hash(big300);
+    var h2 = digest_sha3::State { .. }; digest_sha3::update_hash(h2, big300[..50]); digest_sha3::update_hash(h2, big300[50..]);
+    assert(d1[..] == digest_sha3::finish(h2)[..]);
     print("E2E OK");
 }
